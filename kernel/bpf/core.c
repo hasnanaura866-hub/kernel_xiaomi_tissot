@@ -1374,6 +1374,7 @@ static u64 ___bpf_prog_run(u64 *regs, const struct bpf_insn *insn)
 #undef BPF_INSN_2_LBL
 	u32 tail_call_cnt = 0;
 	void *ptr;
+	u32 tmp;
 	int off;
 
 #define CONT	 ({ insn++; goto select_insn; })
