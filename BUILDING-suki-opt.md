@@ -19,3 +19,12 @@
 
 ## Build
 make O=/tmp/kout -j4 CC=clang LD=ld.lld ... KCFLAGS=... Image.gz-dtb
+
+## Perf fix (v2, flashed and verified)
+Plain `msm8953_defconfig` (v1) FAILED to boot to completion: vold exited
+(debug options absent from stock: CONFIG_FAULT_INJECTION, FUNCTION_TRACER/
+DYNAMIC_FTRACE, CGROUP_DEBUG, PAGE_EXTENSION, PANIC_ON_DATA_CORRUPTION).
+Stock kernel is `-perf` (LOCALVERSION=-perf). Rebuild config is committed as
+`arch/arm64/configs/tissot_suki_perf_defconfig` (generated from
+msm8953-perf_defconfig + xiaomi/tissot fragments + SukiSU/SUSFS options).
+Reproduce with ./build-suki-opt.sh (CLANG_DIR env = clang-r450784e tree).
